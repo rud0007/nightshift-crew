@@ -1,15 +1,16 @@
 {
   "name": "night-shift",
   "version": "1.0.0",
-  "description": "",
-  "main": "index.js",
+  "description": "Crash-safe Night Shift agent using Omega and Tirion CLI",
+  "main": "src/index.js",
+  "type": "module",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "start": "node src/index.js",
+    "test": "node src/index.js"
   },
   "keywords": [],
   "author": "",
   "license": "ISC",
-  "type": "commonjs",
   "dependencies": {
     "@future-agi/omega-core": "^1.9.0",
     "@future-agi/omega-memory": "^1.9.0",
