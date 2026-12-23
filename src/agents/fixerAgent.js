@@ -3,11 +3,16 @@ import fs from "node:fs";
 import path from "node:path";
 import crypto from "node:crypto";
 import { logEvent } from "../logger.js";
+const NODE_BIN = process.execPath; // Exact path to current Node binary (no PATH lookup)
+const GIT_BIN = fs.existsSync("C:\\Program Files\\Git\\cmd\\git.exe")
+  ? "C:\\Program Files\\Git\\cmd\\git.exe"
+  : "/usr/bin/git";
+const PYTHON_BIN = process.env.PYTHON_BIN || (process.platform === "win32" ? "C:\\Python312\\python.exe" : "/usr/bin/python3");
 
 const DOCS_REL_PATH = "docs/API_ENDPOINTS.md";
 
 function runGit(targetDir, args) {
-  return execFileSync("git", args, {
+  return execFileSync(GIT_BIN, args, {
     cwd: targetDir,
     encoding: "utf8",
     timeout: 15000,
@@ -31,7 +36,7 @@ function ensureBranch(targetDir, branchName = "night-shift/auto-docs") {
 
 function verifyPythonFile(absFile) {
   try {
-    execFileSync("python", ["-m", "py_compile", absFile], {
+    execFileSync(PYTHON_BIN, ["-m", "py_compile", absFile], {
       encoding: "utf8",
       timeout: 10000,
     });
@@ -45,7 +50,7 @@ function verifyJsFile(absFile) {
   const ext = path.extname(absFile);
   if (![".js", ".mjs", ".cjs"].includes(ext)) return true; // skip HTML/TS for node --check
   try {
-    execFileSync("node", ["--check", absFile], {
+    execFileSync(NODE_BIN, ["--check", absFile], {
       encoding: "utf8",
       timeout: 10000,
     });

@@ -345,7 +345,7 @@ export function runScannerAgent(targetDir) {
         }
 
         // Fetch API: missing Content-Type header on POST/PUT/PATCH
-        if (/method\s*:\s*["'](POST|PUT|PATCH)["']\s*,?\s*$/.test(trimmed)) {
+       if (/method\s*:\s*["'](?:POST|PUT|PATCH)["']\s*,?$/.test(trimmed)) {
           addFinding(findings, {
             relPath, lineNum, type: "missing-content-type", severity: "medium",
             autoFixable: true, snippet: trimmed,
@@ -374,7 +374,7 @@ export function runScannerAgent(targetDir) {
             relPath, lineNum, type: "empty-catch-inline", severity: "medium",
             autoFixable: true, snippet: trimmed,
           });
-        } else if (/^(\}\s*)?catch\s*(\([^)]*\))?\s*\{\s*$/.test(trimmed)) {
+       } else if (/^(?:\}\s*)?catch\s*(?:\([^)]*\))?\s*\{$/.test(trimmed)) {
           // Multi-line empty catch block
           const closeIdx = isInsideEmptyCatchBlock(lines, index);
           if (closeIdx !== -1) {
